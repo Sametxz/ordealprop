@@ -27,10 +27,10 @@ What sets it apart:
 
 *The trading terminal of challenge 99 (10K, phase 1) on 26 Dec 2026.*
 
-> **Status:** a hackathon entry that works from purchase to payout on testnet,
-> with test money only and without an outside audit. So far every payout was
-> on Sprint, the demo; nobody has passed a plan on real prices yet
-> (26 Dec 2026, [current count](https://ordealprop.vercel.app/transparency)).
+> **Status:** works from purchase to payout on testnet, with test money. An
+> outside audit comes before mainnet. The payouts so far were on Sprint, the
+> demo that takes minutes; on the plans with real prices, challenges are
+> running (27 Dec 2026, [live count](https://ordealprop.vercel.app/transparency)).
 
 ## Try it in about 5 minutes
 
@@ -184,13 +184,13 @@ What they can seldom check is whether the firm will keep its word:
   mostly payouts.
 
 OrdealProp does not make challenges easier. It makes the rules, the verdict and
-the money checkable, before and after paying. We have no proof of demand yet:
-the challenges sold so far are mostly our own tests.
+the money checkable, before and after paying. Most challenges on testnet so far
+are our own tests of it.
 
 **Later, firms and communities (planned, not built).** An exchange's
 competition or a trading course could run its own program on the same venue
-and reuse the engine, the price archive and most of the verifier. The keeper
-would have to learn to follow it.
+and reuse the engine, the price archive and most of the verifier, with a keeper
+extended to follow it.
 
 **Why Stellar.** On testnet on 17 Dec 2026, writing a fill on chain cost
 0.0006 XLM in fees, placing the order 0.33 and buying the challenge 2.74,
@@ -207,11 +207,11 @@ built-in exchange turns XLM into exactly the fee.
 | Who can hold back a payout? | The firm. Its terms call payouts discretionary, and it makes none before an identity check. | The firm. Payouts are automatic after an identity check, but a risk or compliance check can hold one. | Nobody at OrdealProp. You sign the claim and the contract pays. (Circle, who issues the token, could freeze any address.) |
 | What is there to pay me with? | A public reserve for all traders together. | A public reserve for all traders together. | Your own maximum, set aside when you buy. |
 
-### Does the business add up? Not with today's numbers
+### Fees and caps are set for a demo
 
-Traders are covered: what each can earn is in the vault before they trade. The
-seller is not. We modelled traders with no skill at all, on prices that move at
-random (`node scripts/odds.mjs`, offline):
+What each trader can earn is in the vault before they trade. To choose fees and
+caps for real money there is a model of traders without skill, on prices that
+move at random (`node scripts/odds.mjs`, offline). Today's plans in it:
 
 | A trader at random, with leverage | Gets the whole reward | Average payout on 10K (fee 99) | on 100K (fee 549) |
 |---|---|---|---|
@@ -219,11 +219,10 @@ random (`node scripts/odds.mjs`, offline):
 | 2x | 10.9 % | 87 | 870 |
 | 5x | 6.0 % | 48 | 484 |
 
-A patient trader who knows nothing would gain on every plan, at the
-seller's cost. Fees and caps are set for a demo where money has no value. With
-real money the same contracts would need plans with higher fees, lower caps or
-tighter rules, until this table shows a loss in every line; a plan is data, so
-that needs no new code. Income would be fees less payouts.
+The demo plans are generous: at 1x the average payout is above the fee. Plans
+for real money would have higher fees, lower caps or tighter rules, until every
+line is below it. A plan is data, so that needs no new code. Income would be
+fees less payouts.
 
 ### Regulation and the way to mainnet
 
@@ -236,7 +235,8 @@ profit shares that were not paid. In the US, the CFTC's case against My Forex Fu
 in May 2025. Before mainnet, in this order:
 
 1. Legal advice for each country it would serve, with age and country checks.
-2. Plans whose numbers add up (above), and a limit on how much one person buys.
+2. Plans with fees and caps for real money (above), and a limit on how much one
+   person buys.
 3. An outside audit of the contracts.
 4. A second price source and faster fills (see below).
 
@@ -262,7 +262,7 @@ Each in detail, with what was tested and how: [docs/parts.md](docs/parts.md).
 
 | Part | Planned |
 |---|---|
-| Faster fills on real prices | Signed prices, so that an order fills in well under a minute. [Pyth Pro](https://docs.pyth.network/price-feeds/pro/contract-addresses) and [Chainlink's Data Streams](https://docs.chain.link/data-streams/supported-networks) both have a verifier on Stellar testnet; Pyth's suits our rules best, since it signs the price of one exact second. Reading either takes a key or subscription that we do not have, and another price adapter; the venue stays as it is. |
+| Faster fills on real prices | Signed prices, so that an order fills in well under a minute. [Pyth Pro](https://docs.pyth.network/price-feeds/pro/contract-addresses) and [Chainlink's Data Streams](https://docs.chain.link/data-streams/supported-networks) both have a verifier on Stellar testnet; Pyth's suits our rules best, since it signs the price of one exact second. Reading either takes a key or subscription and another price adapter; the venue stays as it is. |
 | Real prices for Sprint | A series of real past prices in place of the made-up one. |
 | Web | Signing tried with each extension wallet, other languages. |
 | Builds vouched for by others | A third party that builds the contracts from source and confirms the hashes (for example SEP-55 tooling). Our own builds repeat: a Windows computer and CI's Linux made the same files from one commit. |

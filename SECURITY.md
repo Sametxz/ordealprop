@@ -180,14 +180,13 @@ the attempts on testnet as failed transactions; `/verify` lists them.
 
 ## Known limits
 
-- **Fees and payout caps are set for a testnet demo.** Passing takes no
-  proof of skill: whoever trades at random sometimes passes. On these plans
-  that even pays on average: a model of traders without skill
-  (`node scripts/odds.mjs`) gives 126 test USDC back for the 10K plan's fee
-  of 99, and 1,260 for the 100K plan's 549, when they trade patiently and
-  without leverage. No trader is short of a payout for it, since each is
-  reserved, but the vault pays the difference. With real money, fees and caps
-  would have to be set so that it does not pay.
+- **Fees and payout caps are set for a testnet demo.** Whoever trades at
+  random sometimes passes. In a model of traders without skill
+  (`node scripts/odds.mjs`), those who trade patiently and without leverage
+  get 126 test USDC back on average for the 10K plan's fee of 99, and 1,260
+  for the 100K plan's 549. The vault pays the difference; every payout is
+  reserved, so no trader is short of one. Plans for real money would set fees
+  and caps so that chance does not pay.
 - **A stop loss closes one price late:** at the one after the price that
   reached it, which is five minutes later on the Reflector plans and ten
   seconds on Sprint. The loss can be larger than planned, and the account can
