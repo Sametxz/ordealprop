@@ -141,7 +141,7 @@ function Choose({ onConnected, onClose }: { onConnected: (c: Connection) => void
   return (
     <>
       <h2 id="wallet-title">Connect a wallet</h2>
-      <p>Connecting only shares your address. A wallet asks you before every transaction; a guest key signs by itself. We have tested the other wallets only with stand-ins that answer as they do, not with the wallets themselves.</p>
+      <p>Connecting only shares your address. A wallet asks you before every transaction; a guest key signs by itself. The guest key is tested end to end on testnet, the other wallets so far with stand-ins that answer as they do.</p>
       <ul className="wallets">
         {walletOptions(network).map((w) => (
           <li key={w.id}>

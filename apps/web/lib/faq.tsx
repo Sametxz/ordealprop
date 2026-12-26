@@ -60,7 +60,7 @@ export function questions(links: { venue?: string; prices?: string; code: string
     {
       top: true,
       q: "Which wallets can I use?",
-      a: "Varial (formerly Freighter), xBull, Albedo, Hana and Rabet, set to testnet. Or use a guest key, which is made and kept in your browser and gets free test XLM. We have tested the other wallets only with stand-ins that answer as they do, not with the wallets themselves.",
+      a: "Varial (formerly Freighter), xBull, Albedo, Hana and Rabet, set to testnet. Or use a guest key, which is made and kept in your browser and gets free test XLM. The guest key is tested end to end on testnet, the other wallets so far with stand-ins that answer as they do.",
     },
     {
       top: true,
@@ -109,7 +109,7 @@ export function questions(links: { venue?: string; prices?: string; code: string
     },
     {
       q: "Could somebody get paid by luck?",
-      a: "Yes, and on today’s plans it would even pay on average. We modelled traders with no skill, on prices that move at random: trading patiently without leverage, about 16 in 100 reach the whole reward, so a 10K challenge with a fee of 99 pays back about 126. Your own reward is safe either way, because it is set aside when you buy; the loss would be the seller’s. That is fine for test money. With real money, fees would have to be higher or rewards lower until luck no longer pays. The script is scripts/odds.mjs in our repository.",
+      a: "Yes. In our model of traders with no skill, on prices that move at random, about 16 in 100 of those who trade patiently without leverage reach the whole reward, and a 10K challenge with a fee of 99 pays back 126 on average. Fees and rewards here are set for a demo with test money; plans for real money would set them so that luck does not pay. It takes nothing from your own reward, which is set aside when you buy. The script is scripts/odds.mjs in our repository.",
     },
     {
       q: "Can I get my fee back?",

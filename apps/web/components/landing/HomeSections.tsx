@@ -79,7 +79,7 @@ export function Versus() {
       <div className="wrap">
         <h2>How is this different from Propr and Hypernova?</h2>
         <p className="lead">
-          Both show more than most firms do: public reserves, and every payout on chain. The difference is who keeps the account and decides.
+          All three put payouts on a chain. The difference is who keeps the account and who decides.
         </p>
         <table className="versus" role="table">
           <thead role="rowgroup">

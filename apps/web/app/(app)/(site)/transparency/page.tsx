@@ -240,7 +240,7 @@ export default async function TransparencyPage() {
 
   // What the figures rest on, said once at the top.
   const paidDemo = d.payments.filter((p) => p.demo).length;
-  const honest =
+  const basis =
     d.rates.real.passed + d.rates.real.failed === 0
       ? `Every funded challenge and every reward so far is on ${sprint}, the demo on made-up prices; no challenge on real prices has been decided yet.`
       : `${plural(d.traders.funded.demo, "trader")} got funded on ${sprint}, the demo on made-up prices, and ${d.traders.funded.real} on real prices; ${paidDemo} of ${plural(d.payments.length, "reward")} were on ${sprint}.`;
@@ -268,8 +268,7 @@ export default async function TransparencyPage() {
 
       <Section tone="night" title="Overview." id="overview">
         <p className="lead">
-          A test network with test {asset.replace(/^test /, "")}, and most challenges are our own tests: the figures show that the contracts count
-          right, not what traders earn. {honest}
+          This is a test network with test {asset.replace(/^test /, "")}, and most challenges are our own tests of the contracts. {basis}
         </p>
         <dl className="figures">
           <Figure label="Fees taken" hint={`${asset} · +${tokens(d.revenue.today, 0)} today, ${d.revenue.soldToday} sold`}>
