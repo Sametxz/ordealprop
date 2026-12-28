@@ -20,6 +20,7 @@ export function SiteFooter({ network, contracts }: { network: string; contracts:
           ))}
         </dl>
         <nav className="foot-links" aria-label="More pages">
+          <a href="/tour">Tour</a>
           <a href="/rules">Rules</a>
           <a href="/verify">Verify an account</a>
           <a href="/status">Status</a>

@@ -1607,3 +1607,13 @@ html:has(.tnav) {
     min-width: 0;
   }
 }
+/* The film on /tour. */
+.film {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-top: 32px;
+  background: var(--night);
+  border-radius: var(--r);
+}

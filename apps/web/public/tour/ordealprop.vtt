@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:02.003
+This is OrdealProp:
+
+00:00:02.033 --> 00:00:06.926
+trading challenges that run inside smart contracts, on Stellar.
+
+00:00:06.956 --> 00:00:10.921
+A contract keeps the account, judges it, and pays.
+
+00:00:10.951 --> 00:00:14.345
+Nobody can change the rules after you buy.
+
+00:00:15.125 --> 00:00:19.357
+Every plan is stored on chain, and can never be edited.
+
+00:00:19.388 --> 00:00:23.690
+The big plans trade Bitcoin, Ether, Solana and Lumens at
+
+00:00:23.720 --> 00:00:27.533
+real prices from Reflector, an oracle on Stellar.
+
+00:00:27.563 --> 00:00:32.145
+Sprint is the fast demo, with a new price every ten seconds.
+
+00:00:32.925 --> 00:00:35.258
+I connect with a guest key.
+
+00:00:35.288 --> 00:00:39.913
+Stellar's built-in exchange turns XLM into exactly the fee.
+
+00:00:39.943 --> 00:00:43.708
+One purchase pays it, locks my largest possible
+
+00:00:43.738 --> 00:00:47.145
+reward in the vault, and opens my account.
+
+00:00:47.925 --> 00:00:50.239
+This is the trading terminal.
+
+00:00:50.269 --> 00:00:55.330
+Live candles, market, limit and stop orders, and a bar for every rule.
+
+00:00:55.360 --> 00:00:58.612
+I can drag my stop loss right on the chart.
+
+00:00:58.642 --> 00:01:02.362
+Each order is a transaction to a Soroban contract.
+
+00:01:02.392 --> 00:01:06.113
+It fills at a price that did not exist when I sent
+
+00:01:06.143 --> 00:01:09.395
+it, so nobody can profit from a late price.
+
+00:01:10.175 --> 00:01:11.522
+Now I check it.
+
+00:01:11.552 --> 00:01:16.833
+This page replays every fill in my browser, from public data, with a second
+
+00:01:16.863 --> 00:01:21.620
+version of the rules, and compares each figure with the contract's.
+
+00:01:22.400 --> 00:01:26.119
+Both phases passed, and the account is funded.
+
+00:01:26.149 --> 00:01:31.960
+I sign one claim, and the contract sends USDC from my reserve to my wallet.
+
+00:01:31.990 --> 00:01:34.195
+Nobody has to approve it.
+
+00:01:34.975 --> 00:01:36.891
+We tried to cheat, too.
+
+00:01:36.921 --> 00:01:40.583
+Here, our own admin tries to take reserved money.
+
+00:01:40.613 --> 00:01:44.945
+The contract refuses, and the failed transaction is public.
+
+00:01:45.725 --> 00:01:48.057
+AI agents can trade as well.
+
+00:01:48.087 --> 00:01:51.670
+Through our MCP server, an agent reads prices,
+
+00:01:51.700 --> 00:01:55.004
+places an order, and verifies the account.
+
+00:01:55.034 --> 00:01:58.061
+The contract limits its key to orders.
+
+00:01:58.091 --> 00:02:00.145
+It can never move money.
+
+00:02:00.925 --> 00:02:05.248
+Under the hood are four Soroban contracts, written in Rust.
+
+00:02:05.278 --> 00:02:08.730
+A trading venue with no admin and no upgrades.
+
+00:02:08.760 --> 00:02:11.878
+A challenge program that holds the vault.
+
+00:02:11.908 --> 00:02:17.905
+And an archive of Reflector's prices that anyone can extend, and nobody can rewrite.
+
+00:02:17.935 --> 00:02:22.995
+Any other program, like a trading competition, can use the same venue.
+
+00:02:23.775 --> 00:02:28.715
+Low fees, on-chain prices, native USDC and a built-in exchange:
+
+00:02:28.745 --> 00:02:31.380
+that is why it runs on Stellar.
+
+00:02:31.410 --> 00:02:35.198
+OrdealProp is live on testnet, and open source.
+
+00:02:35.228 --> 00:02:37.287
+Try it in your browser.
+
+00:02:37.317 --> 00:02:39.520
+You do not need a wallet.

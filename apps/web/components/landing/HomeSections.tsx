@@ -12,7 +12,10 @@ export function Desk({ day, sprint }: { day: string; sprint?: string }) {
           <h2>Trade it like any other desk.</h2>
           <p>
             Candles, market, limit and stop orders, and at every moment how far you are from both loss limits. The contract keeps the account;
-            the page only shows it.
+            the page only shows it.{" "}
+            <a className="link" href="/tour">
+              Watch the tour
+            </a>
           </p>
         </div>
         <figure>
