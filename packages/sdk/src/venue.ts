@@ -55,13 +55,13 @@ export interface Brackets {
   takeProfit?: bigint;
 }
 
+/** Most orders an account holds at once (engine.rs). Exits are one order for each position, and those being replaced count until the next price. */
+export const MAX_ORDERS = 12;
+
 /**
  * The trading core. Reads simulate without a source account, so they work
  * for any signer (funded or not) and without one; writes sign as `signer`.
  */
-/** Most orders an account holds at once (engine.rs). Exits are one order for each position, and those being replaced count until the next price. */
-export const MAX_ORDERS = 12;
-
 export class Venue {
   readonly client: gen.Client;
   private readonly reader: gen.Client;

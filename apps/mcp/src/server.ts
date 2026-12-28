@@ -31,8 +31,8 @@ const IRREVERSIBLE = { readOnlyHint: false, destructiveHint: true, openWorldHint
 
 export const INSTRUCTIONS = `OrdealProp runs prop-trading challenges on Stellar (testnet). An account trades
 simulated positions priced by an on-chain oracle; its rules (profit targets,
-daily loss and trailing drawdown floors, fees) are enforced by contracts with
-no admin. Prices are in the oracle's units (shown as decimals); notionals and
+daily loss and trailing drawdown floors, fees) are enforced by contracts, and
+nobody can change them. Prices are in the oracle's units (shown as decimals); notionals and
 balances in tokens. Orders fill at the first tick from their active_from time
 on, once its price is final. Reflector-priced products have a tick every
 300 s, whose price is the average of the trades in the 300 s after it and is

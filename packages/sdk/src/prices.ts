@@ -197,11 +197,6 @@ export async function priceHistory(network: Network, deployment: Deployment, ora
   return (await new PriceReader(network, deployment).prices(oracle, [asset], from, to, resolution))[0]!;
 }
 
-/** {@link PriceReader.chart} for one asset. */
-export async function chartHistory(network: Network, deployment: Deployment, oracle: string, asset: Asset, from: bigint, to: bigint, resolution: bigint): Promise<ChartMarks> {
-  return (await new PriceReader(network, deployment).chart(oracle, [asset], from, to, resolution))[0]!;
-}
-
 /** `own` with the ticks before its first price taken from the first of `earlier` that has them. */
 export function withEarlier(own: Marks, earlier: Marks[]): ChartMarks {
   const first = own.marks.findIndex((p) => p !== undefined);
