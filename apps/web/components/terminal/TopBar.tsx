@@ -7,7 +7,7 @@ import { WalletButton, useSession } from "@/components/app/Session";
 import { Button, useClock } from "@/components/app/Status";
 import { displayName, percent } from "@/lib/catalog";
 import { errorText } from "@/lib/errors";
-import { day, money, short, signed, signedPercent, tokens } from "@/lib/format";
+import { leftToMake, day, money, short, signed, signedPercent, tokens } from "@/lib/format";
 import type { Next } from "@/lib/next";
 import { CLOSE, share } from "@/lib/risk";
 import { STAGES } from "@/lib/standing";
@@ -478,7 +478,7 @@ export function TargetFacts({ next }: { next?: Next }) {
       <p className="tb-say">{say}</p>
       <Kv k={stage === Stage.Funded ? "Opens at" : "Target"}>{money(target)}</Kv>
       <Kv k="Balance now">{money(s.balance)}</Kv>
-      <Kv k="To go">{money(target > s.balance ? target - s.balance : 0n)}</Kv>
+      <Kv k="To go">{money(leftToMake(target - s.balance))}</Kv>
       {next && next.kind !== "funded" && <Step next={next} />}
     </>
   );
@@ -569,7 +569,7 @@ function Rules() {
     );
   }
   const { daily, maxLoss } = limits;
-  const toGo = s.target !== undefined && s.target > s.balance ? s.target - s.balance : 0n;
+  const toGo = s.target === undefined ? 0n : leftToMake(s.target - s.balance);
   /** A loss limit: what of it is gone, red once anything is, of what it allows. */
   const loss = (a: typeof daily) => {
     const m = lossMeter(a);

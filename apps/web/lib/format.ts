@@ -12,6 +12,9 @@ export function tokens(v: bigint, dp = 2): string {
   return `${negative ? "-" : ""}${whole}${frac ? "." + frac : ""}`;
 }
 
+/** What is left to make, rounded up to the cent: making the amount shown is enough. */
+export const leftToMake = (v: bigint): bigint => (v > 0n ? ((v + 99_999n) / 100_000n) * 100_000n : 0n);
+
 /** Oracle price (14 decimals by default); smaller prices show more decimals. */
 export function price(v: bigint, decimals = 14, dp = priceDigits(v, decimals)): string {
   const s = formatUnits(v, decimals);

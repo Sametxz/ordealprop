@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef, useState, type ReactNode } from "react";
 import { Stage } from "@ordealprop/sdk";
-import { money, signed, signedPercent, tokens } from "@/lib/format";
+import { leftToMake, money, signed, signedPercent, tokens } from "@/lib/format";
 import { share } from "@/lib/risk";
 import { endedStage } from "@/lib/topline";
 import { Notes } from "./Notes";
@@ -110,7 +110,7 @@ function Account() {
             <DailyFacts />
           </RulePart>
           {s.target !== undefined && (
-            <RulePart name={stage === Stage.Funded ? "Payouts open" : "Target"} left={s.target > s.balance ? `${money(s.target - s.balance)} to go` : "Reached"}>
+            <RulePart name={stage === Stage.Funded ? "Payouts open" : "Target"} left={s.target > s.balance ? `${money(leftToMake(s.target - s.balance))} to go` : "Reached"}>
               <TargetFacts />
             </RulePart>
           )}

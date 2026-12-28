@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Stage, Status, boughtBefore, isOver, traderChallenges, type Bought, type TraderChallenge } from "@ordealprop/sdk";
 import { assetName, displayName } from "@/lib/catalog";
 import { errorText } from "@/lib/errors";
-import { dateTime, day, short, signed, tokens } from "@/lib/format";
+import { dateTime, day, short, signed, leftToMake, tokens } from "@/lib/format";
 import { STAGES, endsSoon, standing } from "@/lib/standing";
 import { OnReplaced } from "./Replaced";
 import { HeldText, useHoldings, useSession } from "./Session";
@@ -240,7 +240,7 @@ function OpenRow({ r, asset }: { r: TraderChallenge; asset: string }) {
           <Figure label={`Paid, ${asset}`}>{tokens(c.paid)}</Figure>
         ) : s.target !== undefined ? (
           <Figure label={`Left to ${s.targetName === "Payouts open" ? "open payouts" : "the target"}`}>
-            {s.target > s.balance ? tokens(s.target - s.balance) : "0"}
+            {tokens(leftToMake(s.target - s.balance))}
           </Figure>
         ) : (
           <Figure label={`Earned, ${asset}`}>{tokens(claimable)}</Figure>
