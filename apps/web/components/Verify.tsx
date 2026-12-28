@@ -26,6 +26,7 @@ import { displayName } from "@/lib/catalog";
 import { errorText } from "@/lib/errors";
 import { explorer } from "@/lib/explorer";
 import { assetLabel, clock, dateTime, day, price, signed, tokens } from "@/lib/format";
+import { txStatus as readStatus, type TxStatus } from "@/lib/tx-status";
 import { useSession } from "./app/Session";
 import { Section, TxLink } from "./app/ui";
 
@@ -91,9 +92,6 @@ function useRead<T>(read: (network: Network, deployment: Deployment) => Promise<
   return [value, error];
 }
 
-/** Status of a recorded transaction as the RPC reports it now (it keeps about 7 days). */
-type TxStatus = "SUCCESS" | "FAILED" | "NOT_FOUND" | "unreadable";
-
 /** The RPC the page reads from. */
 export function RpcHost() {
   return new URL(useSession().network.rpcUrl).host;
@@ -118,10 +116,7 @@ export function Verify({ proofs: recorded }: { proofs?: Proofs }) {
     if (!proofs) return;
     const server = rpcServer(network);
     for (const a of proofs.attempts) {
-      server.getTransaction(a.tx).then(
-        (t) => setTxStatus((s) => ({ ...s, [a.tx]: t.status as TxStatus })),
-        () => setTxStatus((s) => ({ ...s, [a.tx]: "unreadable" })),
-      );
+      void readStatus(network, a.tx, async () => (await server.getTransaction(a.tx)).status).then((st) => setTxStatus((s) => ({ ...s, [a.tx]: st })));
     }
   }, [network, proofs]);
 
@@ -133,7 +128,7 @@ export function Verify({ proofs: recorded }: { proofs?: Proofs }) {
         : id;
   const statusText = (allowed: boolean, st: TxStatus | undefined) => {
     if (st === undefined) return "checking…";
-    if (st === "NOT_FOUND") return "older than the RPC keeps; see the explorer";
+    if (st === "NOT_FOUND") return "not found now; see the explorer";
     if (st === "unreadable") return "could not be read now";
     const asMeant = st === (allowed ? "SUCCESS" : "FAILED");
     return `${st === "SUCCESS" ? "succeeded" : "failed"} on chain${asMeant ? "" : ", not as recorded"}`;
