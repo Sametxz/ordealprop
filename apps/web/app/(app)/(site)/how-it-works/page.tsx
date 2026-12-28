@@ -47,7 +47,7 @@ export default async function HowItWorksPage() {
           <p>
             An order is a signed transaction that stores what you want and when you asked for it. It can only fill at a price timed after it. That is
             what makes a public ledger safe to trade on: everyone can see your order, but its fill depends on a price that is not out yet, and you
-            cannot use one you have already seen.
+            cannot use one you have already seen. Only Sprint, the demo, runs on made-up prices that are public in advance.
           </p>
         </Part>
         <Part title="Prices decide">

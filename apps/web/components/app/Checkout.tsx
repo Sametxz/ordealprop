@@ -428,7 +428,7 @@ function Form({ plan, available, agreed, setAgreed }: Props & { agreed: boolean;
           </>
         )}
         {needsFees && (
-          <p className="note bad">Keep at least {tokens(XLM_FOR_FEES)} XLM in the wallet: buying opens an account on chain, which costs about 3 XLM, and every order has a network fee.</p>
+          <p className="note bad">Keep at least {tokens(XLM_FOR_FEES)} XLM in the wallet: buying opens an account on chain, which costs up to about 3 XLM, and every order has a network fee.</p>
         )}
       </Step>
 

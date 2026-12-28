@@ -93,7 +93,7 @@ export function questions(links: { venue?: string; prices?: string; code: string
     },
     {
       q: "What does it cost besides the fee?",
-      a: "Stellar’s network fees, paid in XLM. Buying a challenge costs about 3 test XLM because it opens an account on chain, moving to the next phase about 2, and an order about a third of one. Each fill also costs 0.045% of its size, taken from the simulated balance.",
+      a: "Stellar’s network fees, paid in XLM. Buying a challenge costs 1 to 3 test XLM because it opens an account on chain, moving to the next phase 0.5 to 2, and an order 0.1 to 0.4. Most of that is rent for storage, whose price moves. Each fill also costs 0.045% of its size, taken from the simulated balance.",
     },
     {
       q: "Is there a time limit?",
