@@ -505,12 +505,12 @@ dialog li {
   font-weight: 500;
 }
 
-@media (min-width: 860px) and (max-width: 959px) {
+@media (min-width: 960px) and (max-width: 1119px) {
   .nav-links a {
     padding: 0 10px;
   }
 }
-@media (max-width: 859px) {
+@media (max-width: 959px) {
   .connect {
     order: 2;
     margin-left: 0;

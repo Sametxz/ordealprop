@@ -8,6 +8,7 @@ import "@/lib/old-keys";
 const PAGES = [
   ["/plans", "Plans"],
   ["/how-it-works", "How it works"],
+  ["/tour", "Tour"],
   ["/transparency", "Transparency"],
   ["/verify", "Verify"],
   ["/faq", "FAQ"],

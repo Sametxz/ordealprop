@@ -1725,7 +1725,7 @@ input[type="range"]::-moz-range-thumb {
     width: 33vw;
   }
   .nav-links a {
-    padding: 0 12px;
+    padding: 0 10px;
   }
   .vals .unit {
     display: block;
