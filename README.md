@@ -1,36 +1,65 @@
 # OrdealProp
 
 **A prop firm that can't change its mind.** Traders buy a trading challenge,
-and a contract on Stellar keeps the account, checks the rules and pays the
-reward. The rules of a plan can never change, the most you can earn is set
-aside when you buy, and anyone can replay every fill. An ordeal was a trial
-in which no person gave the verdict; here a contract gives it.
+and Soroban contracts on Stellar keep the account, fill the orders, check the
+rules and pay the reward. The rules of a plan can never change, the most you
+can earn is set aside when you buy, and anyone can replay every fill. An
+ordeal was a trial in which no person gave the verdict; here a contract gives
+it.
 
 **Try it:** https://ordealprop.vercel.app (testnet, no wallet needed) ·
-**Run it:** `pnpm i`, then `pnpm demo` · **Missing:** [NOT BUILT](#not-built)
-
-We found no other trading evaluation on Stellar (searched in December 2026).
-What sets it apart:
-
-- **The whole account runs in the contract:** orders, fills, margin, loss
-  limits and the verdict. Who runs the keeper, and when, cannot change a
-  result (`path_independence` in `crates/ordeal-core/tests/engine_props.rs`).
-- **Nobody profits from a late price.** An order never gets a price that
-  existed when it was sent, and no order is picked by the price it gets
-  (`crates/ordeal-core/tests/blind_fills.rs`). Filled at the last price on
-  chain instead, a simple bot passed both phases in 92 % of its attempts
-  (eleven days to 16 Dec 2026; `scripts/stale-price.mjs` replays the latest).
-- **Each buyer's maximum reward is reserved** in the transaction that sells
-  the challenge. The admin cannot withdraw it.
+**Watch it:** [the tour, under three minutes](https://ordealprop.vercel.app/tour) ·
+**Run it:** `pnpm i`, then `pnpm demo`
 
 ![The trading page of a 10K challenge on real prices: a BTC candle chart with an open long, its stop loss, its take profit and both loss limits drawn as lines, a bar for each rule on top, and the open positions below.](apps/web/public/landing/desk.webp)
 
 *The trading terminal of challenge 99 (10K, phase 1) on 26 Dec 2026.*
 
-> **Status:** works from purchase to payout on testnet, with test money. An
-> outside audit comes before mainnet. The payouts so far were on Sprint, the
-> demo that takes minutes; on the plans with real prices, challenges are
-> running (27 Dec 2026, [live count](https://ordealprop.vercel.app/transparency)).
+> **Status:** works from purchase to payout on Stellar testnet, with test
+> money and simulated trading. The rewards so far were paid on Sprint, the
+> demo with made-up prices ([live count](https://ordealprop.vercel.app/transparency)).
+> What is still to come is under [NOT BUILT](#not-built).
+
+## What it does
+
+- **A whole trading account inside a contract.** Market, limit and stop
+  orders, stop loss and take profit, long and short, leverage, margin, a daily
+  and a trailing loss limit, and the verdict. The engine is pure `no_std` Rust
+  with fixed-point maths.
+- **The same result, whoever runs it.** An account's state depends only on its
+  orders and the oracle's prices. Anyone may move it on; who does, and when,
+  changes nothing (`path_independence` in
+  `crates/ordeal-core/tests/engine_props.rs`).
+- **Nobody profits from a late price.** An order never gets a price that
+  existed when it was sent, and no order is picked by the price it gets
+  (`crates/ordeal-core/tests/blind_fills.rs`). Filled at the last price on
+  chain instead, a simple bot passed both phases in 92 % of its attempts over
+  eleven days of testnet prices (`scripts/stale-price.mjs`).
+- **Every reward is reserved** in the transaction that sells the challenge.
+  The admin cannot withdraw it; the refused attempt is on chain.
+- **A second version of the rules** in TypeScript replays any account in your
+  browser and compares every figure with the contract's.
+- **A full trading terminal:** candles, indicators, exits dragged on the chart,
+  one-click trading with a session key, and a phone layout.
+- **AI agents can trade.** An MCP server gives an agent a key of its own. It
+  places and cancels orders; the contract lets it do nothing else.
+- **A platform, not one product.** The venue takes accounts from any program.
+  A trading competition on the same engine is in the tests
+  (`contracts/mock-program`).
+
+## Why Stellar
+
+| Part of Stellar | What OrdealProp does with it |
+|---|---|
+| Soroban contracts | Four of them in Rust: trading venue, challenge program with the vault, price archive, demo prices. None can be upgraded; venue and price contracts have no admin |
+| Reflector (SEP-40) | BTC, ETH, SOL and XLM prices on chain. The archive copies them, open to anyone, and nobody can rewrite one |
+| USDC through its asset contract | Fees and rewards are an ordinary Stellar asset; a payout is one transfer from the vault to the trader's wallet |
+| The built-in exchange | A path payment turns XLM into exactly the fee, so a new user needs no other token |
+| Low fees | Writing a fill on chain cost 0.0006 XLM and placing an order 0.33 (17 Dec 2026), so an account can live on chain order by order |
+| Contract authorization | One signature buys: fee, reserve and account in one transaction. Session and agent keys are limited to one account and to orders, by the contract |
+| Wallets | Varial (formerly Freighter), xBull, Albedo, Hana and Rabet through Stellar Wallets Kit, or a guest key funded by the friendbot |
+
+We found no other trading evaluation on Stellar.
 
 ## Try it in about 5 minutes
 
@@ -192,12 +221,6 @@ competition or a trading course could run its own program on the same venue
 and reuse the engine, the price archive and most of the verifier, with a keeper
 extended to follow it.
 
-**Why Stellar.** On testnet on 17 Dec 2026, writing a fill on chain cost
-0.0006 XLM in fees, placing the order 0.33 and buying the challenge 2.74,
-mostly rent for storage, whose price moves (0.52 on 26 Dec). Reflector's
-prices are on chain, fees and payouts are an ordinary Stellar asset, and the
-built-in exchange turns XLM into exactly the fee.
-
 ### How it compares
 
 | | Propr ([rules](https://www.propr.xyz/rules), [terms](https://www.propr.xyz/funded-terms)) | Hypernova ([contract](https://hypernova.xyz/docs/smart-contract), [payouts](https://hypernova.xyz/docs/payouts)) | OrdealProp |
@@ -207,38 +230,12 @@ built-in exchange turns XLM into exactly the fee.
 | Who can hold back a payout? | The firm. Its terms call payouts discretionary, and it makes none before an identity check. | The firm. Payouts are automatic after an identity check, but a risk or compliance check can hold one. | Nobody at OrdealProp. You sign the claim and the contract pays. (Circle, who issues the token, could freeze any address.) |
 | What is there to pay me with? | A public reserve for all traders together. | A public reserve for all traders together. | Your own maximum, set aside when you buy. |
 
-### Fees and caps are set for a demo
+### The way to mainnet
 
-What each trader can earn is in the vault before they trade. To choose fees and
-caps for real money there is a model of traders without skill, on prices that
-move at random (`node scripts/odds.mjs`, offline). Today's plans in it:
-
-| A trader at random, with leverage | Gets the whole reward | Average payout on 10K (fee 99) | on 100K (fee 549) |
-|---|---|---|---|
-| 1x | 15.7 % | 126 | 1,260 |
-| 2x | 10.9 % | 87 | 870 |
-| 5x | 6.0 % | 48 | 484 |
-
-The demo plans are generous: at 1x the average payout is above the fee. Plans
-for real money would have higher fees, lower caps or tighter rules, until every
-line is below it. A plan is data, so that needs no new code. Income would be
-fees less payouts.
-
-### Regulation and the way to mainnet
-
-Nothing here is offered for real money, and how paid challenges are classed is
-unsettled. Regulators have warned consumers about them:
-[Belgium's FSMA](https://www.fsma.be/en/warnings/fsma-warns-consumers-against-shadow-investment-game)
-and [Italy's Consob](https://www.consob.it/web/consob-and-its-activities/w/press-release-of-28-july-2024),
-both in 2024. Both object to the game-like side, and Consob had complaints of
-profit shares that were not paid. In the US, the CFTC's case against My Forex Funds was [dismissed with prejudice](https://www.financemagnates.com/forex/my-forex-funds-parent-defeats-cftc-in-court-as-judge-imposes-sanctions/)
-in May 2025. Before mainnet, in this order:
-
-1. Legal advice for each country it would serve, with age and country checks.
-2. Plans with fees and caps for real money (above), and a limit on how much one
-   person buys.
-3. An outside audit of the contracts.
-4. A second price source and faster fills (see below).
+Legal advice and age and country checks for each country, fees and caps for
+real money, an outside audit, and a second price source with faster fills. The
+model for the fees and the state of the rules are in
+[docs/mainnet.md](docs/mainnet.md).
 
 ## Built
 

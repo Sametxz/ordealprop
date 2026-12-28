@@ -32,6 +32,14 @@ depends on where the demo series is. The latest one, on 26 Dec 2026
 join [`2ef04792ed…`](https://stellar.expert/explorer/testnet/tx/2ef04792edc042efeb7f9cb31d11f5119ae15584dabba6919a02ae1ff92ef6ac),
 claim [`7fadb38d82…`](https://stellar.expert/explorer/testnet/tx/7fadb38d82984b0c130994533f7f77a68de0cae2202fa5486cee14cf3971e1c7).
 
+## The run in the tour
+
+The film on [/tour](https://ordealprop.vercel.app/tour) shows
+[challenge 117](https://ordealprop.vercel.app/account/117), bought, traded and
+claimed in the browser on 28 Dec 2026: 8 test USDC in
+[`4cdceef382…`](https://stellar.expert/explorer/testnet/tx/4cdceef3827abb7e637ac94e987c99ff95a299f80b454c9803d182dc9e6a3e70). The agent in
+it is `apps/mcp/src/demo-agent.ts` on account 116.
+
 ## One loop: `pnpm demo`
 
 `pnpm demo` buys a challenge, opens a market order, sets a stop loss and
