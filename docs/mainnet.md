@@ -15,7 +15,8 @@ move at random (`node scripts/odds.mjs`, offline). Today's plans in it:
 | 2x | 10.9 % | 87 | 870 |
 | 5x | 6.0 % | 48 | 484 |
 
-The demo plans are generous: at 1x the average payout is above the fee. Plans
+The demo plans are generous: in some of these lines the average payout is above
+the fee. Plans
 for real money would have higher fees, lower caps or tighter rules, until every
 line is below it. A plan is data, so that needs no new code. Income would be
 fees less payouts.

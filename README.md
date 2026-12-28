@@ -30,8 +30,9 @@ it.
   orders and the oracle's prices. Anyone may move it on; who does, and when,
   changes nothing (`path_independence` in
   `crates/ordeal-core/tests/engine_props.rs`).
-- **Nobody profits from a late price.** An order never gets a price that
-  existed when it was sent, and no order is picked by the price it gets
+- **Nobody profits from a late price.** An order only gets a price timed
+  after it: on real prices, an average of trades nobody had made yet. And no
+  order is picked by the price it gets
   (`crates/ordeal-core/tests/blind_fills.rs`). Filled at the last price on
   chain instead, a simple bot passed both phases in 92 % of its attempts over
   eleven days of testnet prices (`scripts/stale-price.mjs`).
@@ -55,7 +56,7 @@ it.
 | Reflector (SEP-40) | BTC, ETH, SOL and XLM prices on chain. The archive copies them, open to anyone, and nobody can rewrite one |
 | USDC through its asset contract | Fees and rewards are an ordinary Stellar asset; a payout is one transfer from the vault to the trader's wallet |
 | The built-in exchange | A path payment turns XLM into exactly the fee, so a new user needs no other token |
-| Low fees | Writing a fill on chain cost 0.0006 XLM and placing an order 0.33 (17 Dec 2026), so an account can live on chain order by order |
+| Low fees | On 28 Dec 2026 writing a fill cost 0.0006 XLM, placing an order 0.07 to 0.10, buying a challenge 0.85 and claiming a reward 0.0012, so an account can live on chain order by order. Most of it is rent for storage, whose price moves |
 | Contract authorization | One signature buys: fee, reserve and account in one transaction. Session and agent keys are limited to one account and to orders, by the contract |
 | Wallets | Varial (formerly Freighter), xBull, Albedo, Hana and Rabet through Stellar Wallets Kit, or a guest key funded by the friendbot |
 
@@ -95,6 +96,7 @@ pnpm showcase    # ~10 min: from purchase to a payout on chain
 pnpm proofs      # ~2 min: cheat attempts, put on chain as failed transactions (skips the one that needs the admin's key)
 pnpm orders      # 8 to 32 min: every kind of order, compared with the rules written down a second time
 pnpm crowd       # 15 to 40 min: five traders at once, and what the contracts must refuse
+pnpm test        # under 1 min: the TypeScript tests; `cargo test --workspace` runs those of the contracts
 ```
 
 The web app, the keeper and the MCP server for AI agents, against testnet:
@@ -120,7 +122,7 @@ Tests, the local network and deploying: [docs/develop.md](docs/develop.md).
 | The admin tries to withdraw reserved funds: refused | [`20ac12aa9a…`](https://stellar.expert/explorer/testnet/tx/20ac12aa9ad92af38677c6b71a89dd818eb813f551132887929660873a3599cd) |
 | An agent's key tries to extend its own access: refused | [`ccbf72de05…`](https://stellar.expert/explorer/testnet/tx/ccbf72de056a8919f1270e24d3950639a23b4282090b19ebf73631cc9293d958) |
 
-The first three are [challenge 3](https://ordealprop.vercel.app/account/3),
+The first three are [challenge 3](https://ordealprop.vercel.app/certificate/3),
 which went from purchase to payout in 9 min 14 s
 (8 min 4 s in the latest run, on 26 Dec 2026). All runs, step by step:
 [docs/testnet-runs.md](docs/testnet-runs.md).
@@ -259,7 +261,7 @@ Each in detail, with what was tested and how: [docs/parts.md](docs/parts.md).
 
 | Part | Planned |
 |---|---|
-| Faster fills on real prices | Signed prices, so that an order fills in well under a minute. [Pyth Pro](https://docs.pyth.network/price-feeds/pro/contract-addresses) and [Chainlink's Data Streams](https://docs.chain.link/data-streams/supported-networks) both have a verifier on Stellar testnet; Pyth's suits our rules best, since it signs the price of one exact second. Reading either takes a key or subscription and another price adapter; the venue stays as it is. |
+| Faster fills on real prices | Signed prices, so that an order fills in well under a minute. [Pyth Pro](https://docs.pyth.network/pro/contract-addresses) and [Chainlink's Data Streams](https://docs.chain.link/data-streams/supported-networks) both have a verifier on Stellar testnet; Pyth's suits our rules best, since it signs the price of one exact second. Reading either takes a key or subscription and another price adapter; the venue stays as it is. |
 | Real prices for Sprint | A series of real past prices in place of the made-up one. |
 | Web | Signing tried with each extension wallet, other languages. |
 | Builds vouched for by others | A third party that builds the contracts from source and confirms the hashes (for example SEP-55 tooling). Our own builds repeat: a Windows computer and CI's Linux made the same files from one commit. |

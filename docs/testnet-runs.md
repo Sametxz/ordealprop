@@ -15,7 +15,7 @@ is below its fee (10 USDC). Five of its minutes are the plan's wait between
 payouts; the rest depends on where the series is.
 
 One `pnpm showcase` run (17 Dec 2026) took a fresh key from purchase to a
-payout in **9 min 14 s**. It is [challenge 3](https://ordealprop.vercel.app/account/3), and
+payout in **9 min 14 s**. It is [challenge 3](https://ordealprop.vercel.app/certificate/3), and
 each stage ran on an account of its own in the venue (3, 5 and 6):
 
 | Stage | Reached after | On chain |
@@ -35,10 +35,10 @@ claim [`7fadb38d82…`](https://stellar.expert/explorer/testnet/tx/7fadb38d82984
 ## The run in the tour
 
 The film on [/tour](https://ordealprop.vercel.app/tour) shows
-[challenge 117](https://ordealprop.vercel.app/account/117), bought, traded and
-claimed in the browser on 28 Dec 2026: 8 test USDC in
-[`4cdceef382…`](https://stellar.expert/explorer/testnet/tx/4cdceef3827abb7e637ac94e987c99ff95a299f80b454c9803d182dc9e6a3e70). The agent in
-it is `apps/mcp/src/demo-agent.ts` on account 116.
+[challenge 121](https://ordealprop.vercel.app/certificate/121), bought, traded and
+claimed in the browser on 28 Dec 2026, its trades timed with Sprint's public
+prices: 8 test USDC in [`66e9eee466…`](https://stellar.expert/explorer/testnet/tx/66e9eee466570678626cee226c69666a246143d5efa541b32febfcfef5b3d0ae).
+The agent in it is `apps/mcp/src/demo-agent.ts` on account 116.
 
 ## One loop: `pnpm demo`
 
